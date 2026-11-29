@@ -125,11 +125,8 @@ section{padding-block:clamp(56px,9vw,120px) 0}
 #about{--paper:var(--stone-ink);--muted:var(--stone-muted);--line:var(--stone-line);--tungsten:var(--stone-accent);
   background:var(--stone);color:var(--stone-ink);margin-top:clamp(56px,9vw,120px);padding-block:clamp(56px,8vw,104px);color-scheme:light}
 #about ::selection{background:var(--stone-ink);color:var(--stone)}
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
-.portrait-fig{margin:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px)}
-.portrait-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#000;filter:saturate(.92) contrast(1.03)}
-.portrait-fig figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
-@media (max-width:760px){.portrait-fig{position:static;max-width:380px}}
+.about{display:block}
+.about .bio{max-width:760px}
 .bio p{margin:0 0 18px;max-width:62ch}
 .bio p.lede{font-family:var(--display);font-size:clamp(24px,2.6vw,32px);line-height:1.3;margin-bottom:26px}
 .callsheet{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
@@ -138,7 +135,6 @@ section{padding-block:clamp(56px,9vw,120px) 0}
 .callsheet th{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:15px}
 .callsheet td span{display:block;color:var(--muted);font-size:14px}
 .table-x{overflow-x:auto}
-@media (max-width:760px){.about{grid-template-columns:1fr}.portrait{max-width:340px}}
 
 /* closing credits */
 .credits{text-align:center;padding-block:clamp(80px,12vw,160px) 56px}
