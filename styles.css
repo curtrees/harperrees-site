@@ -125,7 +125,6 @@ section{padding-block:clamp(56px,9vw,120px) 0}
 #about{--paper:var(--stone-ink);--muted:var(--stone-muted);--line:var(--stone-line);--tungsten:var(--stone-accent);
   background:var(--stone);color:var(--stone-ink);margin-top:clamp(56px,9vw,120px);padding-block:clamp(56px,8vw,104px);color-scheme:light}
 #about ::selection{background:var(--stone-ink);color:var(--stone)}
-.slug{display:block;color:var(--stone-accent);margin:0 0 14px}
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
 .portrait-fig{margin:0;position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px)}
 .portrait-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#000;filter:saturate(.92) contrast(1.03)}

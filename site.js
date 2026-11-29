@@ -116,7 +116,7 @@
     $('#grid').innerHTML = MORE.map(m => `
       <a class="card" href="${ytWatch(m.youtube)}" data-play="${m.youtube}" data-title="${esc(m.title)}" data-slug="${m.slug}">
         <span class="shot"><img src="${img(m.slug)}" width="1280" height="720" alt="${esc(m.alt)}" loading="lazy"></span>
-        <span class="meta mono"><span>${esc(m.tag)}</span><span>▶ Watch</span></span>
+        <span class="meta mono"><span>▶ Watch</span></span>
         <h4>${esc(m.title)}</h4>
       </a>`).join('');
 
