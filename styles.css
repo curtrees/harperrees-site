@@ -18,6 +18,7 @@
   --gutter-l:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
   --wrap:1180px;
+  --ease-out:cubic-bezier(.23,1,.32,1); /* strong ease-out: instant response, soft landing */
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,8 +39,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .brand{font-family:var(--display);font-size:22px;font-style:italic;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
 .nav ul{display:flex;gap:clamp(2px,1vw,12px);list-style:none;margin:0 -10px 0 0;padding:0}
-.nav a.mono{display:inline-block;text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:2px;transition:background-color .18s,color .18s}
-.nav a.mono:hover,.nav a.mono:focus-visible{background:var(--paper);color:var(--ink)}
+.nav a.mono{display:inline-block;text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:2px;transition:background-color .18s ease,color .18s ease,transform .16s var(--ease-out)}
+.nav a.mono:focus-visible{background:var(--paper);color:var(--ink)}
+.nav a.mono:active{transform:scale(.97)}
 .nav a.mono:focus-visible{outline-offset:2px}
 @media (max-width:620px){.nav ul li.opt{display:none}}
 
@@ -60,10 +62,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rec i{width:9px;height:9px;border-radius:50%;background:var(--tungsten);box-shadow:0 0 12px var(--tungsten);animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .avail p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--paper);border-radius:2px;transition:background .2s,color .2s;cursor:pointer;background:none;color:var(--paper)}
-.btn:hover{background:var(--paper);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border:1px solid var(--paper);border-radius:2px;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out);cursor:pointer;background:none;color:var(--paper);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:focus-visible{background:var(--paper);color:var(--ink)}
+.btn:active{transform:scale(.97)}
 .btn.solid{background:var(--tungsten);border-color:var(--tungsten);color:var(--ink)}
-.btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+.btn.solid:focus-visible{background:var(--paper);border-color:var(--paper)}
 @media (max-width:760px){.hero-title{grid-template-columns:1fr}.avail{justify-self:start}}
 
 /* section heads */
@@ -80,9 +83,8 @@ section{padding-block:clamp(56px,9vw,120px) 0}
 .film:nth-child(even) .shot{order:2}
 .shot{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden;cursor:pointer}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease,opacity .25s}
-.shot:hover img{transform:scale(1.03)}
 .shot .hint{position:absolute;left:12px;bottom:10px;z-index:2;color:rgba(236,229,216,.85);opacity:0;transition:opacity .2s;text-shadow:0 1px 4px #000}
-.shot:hover .hint,.shot:focus-visible .hint{opacity:1}
+.shot:focus-visible .hint{opacity:1}
 .shot .tc{position:absolute;right:12px;top:10px;z-index:2;color:rgba(236,229,216,.85);text-shadow:0 1px 4px #000}
 .film-text{min-width:0}
 .film-text .kind{color:var(--muted);margin:0 0 12px}
@@ -162,8 +164,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 .player .frame{aspect-ratio:16/9}
 .player .frame img{animation:none}
 .play{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center}
-.play span{display:inline-flex;align-items:center;gap:14px;padding:16px 24px;background:rgba(14,13,12,.7);border:1px solid rgba(236,229,216,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
-.player:hover .play span{background:var(--tungsten);color:var(--ink);border-color:var(--tungsten)}
+.play span{display:inline-flex;align-items:center;gap:14px;padding:16px 24px;background:rgba(14,13,12,.7);border:1px solid rgba(236,229,216,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.player:focus-visible .play span{background:var(--tungsten);color:var(--ink);border-color:var(--tungsten)}
+.player:active .play span{transform:scale(.97)}
 .play svg{width:14px;height:14px;fill:currentColor}
 .fp-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-block:clamp(32px,5vw,56px);border-bottom:1px solid var(--line)}
 .fp-head h1{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(52px,8vw,108px);line-height:.95;margin:10px 0 22px;letter-spacing:-.02em}
@@ -184,6 +187,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 .pager a:hover b{color:var(--tungsten)}
 @media (max-width:760px){.fp-head,.fp-body{grid-template-columns:1fr}.stills{grid-template-columns:1fr 1fr}}
 
+/* Hover effects only for a real mouse/trackpad. On phones a tap triggers :hover and leaves it stuck on. */
+@media (hover:hover) and (pointer:fine){
+  .nav a.mono:hover{background:var(--paper);color:var(--ink)}
+  .btn:hover{background:var(--paper);color:var(--ink)}
+  .btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+  .shot:hover img{transform:scale(1.03)}
+  .shot:hover .hint{opacity:1}
+  .player:hover .play span{background:var(--tungsten);color:var(--ink);border-color:var(--tungsten)}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* video player */
